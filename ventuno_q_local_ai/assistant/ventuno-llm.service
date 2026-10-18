@@ -1,0 +1,17 @@
+[Unit]
+Description=VENTUNO local CPU LLM (loopback only, no microphone)
+
+[Service]
+Type=simple
+WorkingDirectory=%h/ventuno-assistant
+ExecStart=%h/ventuno-assistant/server.sh
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=15
+UMask=0077
+NoNewPrivileges=yes
+Environment=HF_HUB_OFFLINE=1
+
+# Installed but deliberately NOT enabled for boot/login autostart.
+[Install]
+WantedBy=default.target

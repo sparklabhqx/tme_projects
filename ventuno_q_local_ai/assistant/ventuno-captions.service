@@ -1,0 +1,37 @@
+[Unit]
+Description=VENTUNO Q live LCD captions (USB microphone on until stopped)
+Wants=pipewire.service wireplumber.service
+After=pipewire.service wireplumber.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=%h/ventuno-assistant
+# Read-only safety/readiness checks: never request GPIO or start a microphone here.
+ExecStartPre=/usr/bin/python3 %h/ventuno-display/display.py check
+ExecStartPre=/usr/bin/python3 -c "import assistant; assistant.check_usb_source()"
+ExecStartPre=/usr/bin/python3 -c "from status_display import preview; preview(('Inactive', '', '', ['', '']))"
+ExecStart=/usr/bin/python3 %h/ventuno-assistant/assistant.py words --continuous --display
+# Retry late USB/audio readiness and runtime failures, never a ten-minute UI reset.
+Restart=on-failure
+RestartSec=15s
+TimeoutStartSec=30s
+TimeoutStopSec=55s
+# Let the parent close capture first, then drain idle-clearing and release GPIO.
+KillMode=mixed
+SuccessExitStatus=130 143
+UMask=0077
+NoNewPrivileges=yes
+LimitCORE=0
+MemoryMax=768M
+OOMPolicy=stop
+# Transcripts are stdout: discard them, rather than retaining continuous speech.
+# Stderr contains operational status/errors, not recognized partial/final text.
+StandardOutput=null
+StandardError=journal
+SyslogIdentifier=ventuno-captions
+LogRateLimitIntervalSec=30s
+LogRateLimitBurst=40
+
+[Install]
+WantedBy=default.target

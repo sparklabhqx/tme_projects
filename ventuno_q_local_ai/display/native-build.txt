@@ -1,0 +1,8 @@
+cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Copyright (C) 2023 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+1c48bd84a73bb8ce737ba77ae3d4996fd7fb082672c6b48a07c0d50369513b07  native_gpio.c
+d7ee561079d94d52aee3aeeeada9c09d15ff750079dff057c0f7415951315f87  test_native_gpio.c
+b1a0d090d07aa1780b43b34f250bd70b945444aae4927ede8a3c277014a30aa4  native/libventuno_gpio.so

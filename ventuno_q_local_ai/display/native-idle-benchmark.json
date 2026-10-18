@@ -1,0 +1,12 @@
+{
+  "description": "CS held HIGH throughout; no LCD bytes accepted. Three 4096-byte equivalent transfers per backend; 65536 edges per sample.",
+  "python": {
+    "seconds": [0.2903966459998628, 0.29017946000021766, 0.28972425400024804],
+    "median_seconds": 0.29017946000021766
+  },
+  "native": {
+    "seconds": [0.0835504900005617, 0.08349606299998413, 0.08324137599993264],
+    "median_seconds": 0.08349606299998413
+  },
+  "speedup": 3.475366976288125
+}

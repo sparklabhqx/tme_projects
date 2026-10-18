@@ -1,0 +1,7 @@
+#!/bin/sh
+# Run after Qualcomm's zzz-update-dtb on kernel install/removal.
+# Preserve the explicitly requested direct-display/Bluetooth configuration.
+set -eu
+[ -b /dev/disk/by-partlabel/dtb_a ] || exit 0
+exec /usr/bin/python3 -I /opt/ventuno-display/patch_boot_dtb.py \
+    --apply --overlay /opt/ventuno-display/direct-header.dtbo

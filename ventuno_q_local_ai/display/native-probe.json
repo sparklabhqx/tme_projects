@@ -1,0 +1,17 @@
+{
+  "backend": "native-v2",
+  "synthetic_only": true,
+  "updates": [
+    {
+      "rectangles": 19,
+      "pixels": 7527,
+      "seconds": 0.31799798300016846
+    },
+    {
+      "rectangles": 18,
+      "pixels": 7589,
+      "seconds": 0.3205797930004337
+    }
+  ],
+  "full_frame_seconds": 6.144366652999452
+}

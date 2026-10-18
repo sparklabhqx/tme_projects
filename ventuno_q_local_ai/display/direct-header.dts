@@ -1,0 +1,45 @@
+/dts-v1/;
+/plugin/;
+
+/* VENTUNO Q / Arduino Monza, direct 26-pin MPI3501-style SPI LCD.
+ * Disable only Bluetooth's UART; keep the separate WLAN PCIe path untouched.
+ * Reserve unused touch signals at GPIO-controller probe, before userspace.
+ * Display drawing uses GPIO offsets 26,27,28,106,107, not these hogs.
+ */
+/ {
+    fragment@0 {
+        target-path = "/soc@0/geniqup@ac0000/serial@a88000";
+        __overlay__ {
+            status = "disabled";
+        };
+    };
+    fragment@1 {
+        target-path = "/soc@0/geniqup@ac0000/serial@a88000/bluetooth";
+        __overlay__ {
+            status = "disabled";
+        };
+    };
+    fragment@2 {
+        target-path = "/soc@0/pinctrl@f100000";
+        __overlay__ {
+            ventuno-touch-irq-safe {
+                gpio-hog;
+                gpios = <85 0>;
+                input;
+                line-name = "ventuno-touch-irq-safe";
+            };
+            ventuno-touch-miso-safe {
+                gpio-hog;
+                gpios = <25 0>;
+                input;
+                line-name = "ventuno-touch-miso-safe";
+            };
+            ventuno-touch-cs-safe {
+                gpio-hog;
+                gpios = <88 0>;
+                output-high;
+                line-name = "ventuno-touch-cs-safe";
+            };
+        };
+    };
+};

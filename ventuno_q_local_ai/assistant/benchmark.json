@@ -1,0 +1,27 @@
+{
+  "http_status": 200,
+  "wall_seconds": 8.812,
+  "response": {
+    "role": "assistant",
+    "content": "1. Smart Home Devices: Microcontrollers are used in smart home devices such as smart thermostats, smart lights, and smart locks. These devices can be controlled remotely using smartphones or other devices, allowing homeowners to adjust their home's temperature, lighting, and security from anywhere.\n\n2. Home Automation: Microcontrollers are used in home automation systems that control various devices in the home, such as lights, thermostats, and security systems. These systems can be controlled remotely and"
+  },
+  "usage": {
+    "completion_tokens": 96,
+    "prompt_tokens": 42,
+    "total_tokens": 138,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 42,
+    "prompt_ms": 2065.0,
+    "prompt_per_token_ms": 49.166666666666664,
+    "prompt_per_second": 20.338983050847457,
+    "predicted_n": 96,
+    "predicted_ms": 6702.838,
+    "predicted_per_token_ms": 70.55618947368421,
+    "predicted_per_second": 14.173101005872438
+  }
+}
